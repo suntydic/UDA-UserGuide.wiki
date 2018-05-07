@@ -195,6 +195,25 @@
     "message":"端口 id = ba9fe29f-e5f6-491b-b0c8-d1d942be2f1c修改成功"
 }
 ```
+### 根据id删除端口：<br/>
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/port/ba9fe29f-e5f6-491b-b0c8-d1d942be2f1c<br />
+二，选择请求方式<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    delete<br/>
+三，参数<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"端口id = 1ddbfd90-524c-4b43-962a-7015bf1e721d ，删除成功"
+}
+```
 ************
 ## 2.用户中后端验证
 
@@ -307,24 +326,43 @@
 {
     "data":[
         {
-            "createTime":"2018-03-23 09:57:33",
-            "description":"admin",
-            "email":"",
+            "createTime":"2018-04-02 15:41:33",
+            "description":"junitRegistService",
+            "email":"wcy@tydic.com",
             "enabled":true,
-            "id":"",
-            "isAdmin":true,
-            "name":"admin",
-            "password":"EaR2bu2BbJ4=",
-            "phone":"",
-            "tableId":9,
-            "tenantTableId":0,
-            "updateTime":"2018-03-23 09:57:33"
+            "id":"406a84892b9e427ca670f7b2e137e0e8",
+            "isAdmin":false,
+            "name":"wcy1",
+            "password":"PREGThtCtAg=",
+            "phone":"1390000001",
+            "tableId":21,
+            "tenantTableId":28,
+            "updateTime":"2018-04-02 15:41:33"
         }
         ],
     "page_count":8,
     "total_count":8,
     "result":true,
     "message":""
+}
+```
+### 根据用户id删除用户
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/user/b2c6876c87514b2db69d451b98c166c8?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    delete<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"用户id = b2c6876c87514b2db69d451b98c166c8 ，删除成功"
 }
 ```
 ************
@@ -480,4 +518,198 @@
     "result":true,
     "message":""
 }
+```
+### 根据id删除租户
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://172.168.1.199:18082/api/v1/tenant/18<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   delete<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{"result":true,"message":"资源 id = 18 ，删除成功"}
+```
+************
+## 4.角色中后端验证
+
+### 角色-项目－用户绑定关联
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/role<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    post<br/>
+三，参数<br/>
+
+```xml   
+{
+    "projectId":"d297580288b14feb8fbb536af736ada5",
+    "roleId":"889ab45c79c34dfead94174c388b6334",
+    "userid":"80e6ea96c19b4b73bdfda52adcb3295b",
+    "region":"RegionOne"
+} 
+```
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"资源添加成功"
+}
+```
+************
+## 5.项目中后端验证
+
+### 项目新增
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/project<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    post<br/>
+三，参数<br/>
+
+```xml   
+{
+    "name":"tests",
+    "description" : "suntest2ss",
+    "domainId":"default",
+    "enabled" : true,
+    "region":"RegionOne"
+} 
+```
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "id":"d297580288b14feb8fbb536af736ada5"
+        }
+    ],
+    "result":true,
+    "message":"资源添加成功"
+}
+```
+### 项目更新
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/project/d297580288b14feb8fbb536af736ada5 <br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    put<br/>
+三，参数<br/>
+
+```xml   
+{
+    "name":"tests12111",
+    "description" : "suntest2ss",
+    "domainId":"default",
+    "enabled" : true,
+    "region":"RegionOne"
+} 
+```
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"资源 id = d297580288b14feb8fbb536af736ada5修改成功"
+}
+```
+### 根据id查询项目
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://172.168.1.199:18082/api/v1/project/d297580288b14feb8fbb536af736ada5?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "description":"suntest2ss",
+            "domain":"",
+            "domainId":"default",
+            "enabled":true,
+            "extra":{
+
+            },
+            "id":"d297580288b14feb8fbb536af736ada5",
+            "links":{
+                "self":"http://os99:5000/v3/projects/d297580288b14feb8fbb536af736ada5"
+            },
+            "name":"tests",
+            "parentId":"default",
+            "parents":"",
+            "subtree":""
+        }
+    ],
+    "result":true,
+    "message":""
+}
+```
+### 查询项目列表
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    http://172.168.1.199:18082/api/v1/project<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "createTime":"2018-04-26 18:53:27",
+            "description":"junitProjectDesc",
+            "enabled":true,
+            "id":"2a5d4ea96ace45b0992b784701ac488a",
+            "name":"project-4a9725de608742c3a6183ea558af08e5",
+            "region":"RegionOne",
+            "tableId":21,
+            "tenantTableId":7,
+            "type":0,
+            "updateTime":"2018-04-26 18:53:27"
+        },
+        {
+            "createTime":"2018-04-27 12:20:19",
+            "description":"junitProjectDesc",
+            "enabled":true,
+            "id":"8306b802affd4c4da6424db79631f5bb",
+            "name":"project-c285de2045af4279a6d018ee79c47e88",
+            "region":"RegionOne",
+            "tableId":22,
+            "tenantTableId":8,
+            "type":0,
+            "updateTime":"2018-04-27 12:20:19"
+        }
+    ],
+    "page_count":2,
+    "total_count":2,
+    "result":true,
+    "message":""
+}
+
+
 ```
