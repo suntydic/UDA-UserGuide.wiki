@@ -2,7 +2,7 @@
 
 
 ************
-## 1.网络端口中后端验证
+## 1.网络端口
 
 ### 查询端口列表：<br/>
 一，输入验证地址 <br/>
@@ -215,7 +215,7 @@
 }
 ```
 ************
-## 2.用户中后端验证
+## 2.用户
 
 ### 用户新增
 一，输入验证地址 <br/>
@@ -366,7 +366,7 @@
 }
 ```
 ************
-## 3.租户中后端验证
+## 3.租户
 
 ### 租户新增
 一，输入验证地址 <br/>
@@ -536,7 +536,7 @@
 {"result":true,"message":"资源 id = 18 ，删除成功"}
 ```
 ************
-## 4.角色中后端验证
+## 4.角色
 
 ### 角色-项目－用户绑定关联
 一，输入验证地址 <br/>
@@ -565,7 +565,7 @@
 }
 ```
 ************
-## 5.项目中后端验证
+## 5.项目
 
 ### 项目新增
 一，输入验证地址 <br/>
@@ -712,4 +712,152 @@
 }
 
 
+```
+
+### 根据id删除项目
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://172.168.1.199:18082/api/v1/project/d297580288b14feb8fbb536af736ada5<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    delete<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"资源 id = d297580288b14feb8fbb536af736ada5 ，删除成功"
+}
+```
+************
+## 6.区域
+
+### 区域新增
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://172.168.1.199:18082/api/v1/region<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    post<br/>
+三，参数<br/>
+
+```xml   
+{
+    "id":"12345",
+    "name" : "suntest2ss111",
+    "description":"sdfsfddd",
+    "region":"RegionOne"
+} 
+```
+<br>
+四，验证结果
+
+```xml
+{"data":[{"id":"12345"}],"result":true,"message":"资源添加成功"}
+```
+### 区域更新
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/region/2222<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    put<br/>
+三，参数<br/>
+
+```xml   
+{
+    "name" : "sunhf-region13",
+    "description":"sunhf-region"
+} 
+```
+<br>
+四，验证结果
+
+```xml
+{"result":true,"message":"资源修改成功"}
+```
+### 根据id查询区域
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/region/12345<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "createTime":"2018-05-07 17:28:56",
+            "description":"sdfsfddd",
+            "enabled":true,
+            "id":"12345",
+            "isTenant":true,
+            "name":"suntest2ss111",
+            "tableId":3,
+            "updateTime":"2018-05-07 17:28:56"
+        }
+    ],
+    "result":true,
+    "message":""
+}
+```
+### 查询区域列表
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    http://172.168.1.199:18082/api/v1/region<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "createTime":"2018-03-22 18:06:02",
+            "description":"RegionOne",
+            "enabled":true,
+            "id":"RegionOne",
+            "isTenant":true,
+            "name":"RegionOne",
+            "tableId":1,
+            "updateTime":"2018-03-22 18:06:02"
+        }
+    ],
+    "page_count":1,
+    "total_count":1,
+    "result":true,
+    "message":""
+}
+```
+
+### 根据id删除区域
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/region/12345<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    delete<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{"result":true,"message":"区域id = 12345 ，删除成功"}
 ```
