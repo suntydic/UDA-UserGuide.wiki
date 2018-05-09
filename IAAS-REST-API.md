@@ -1,4 +1,4 @@
-# IAAS 中后端测试验证 孙宏方
+# IAAS 中后端测试验证
 
 
 ************
@@ -1043,4 +1043,61 @@
 
 ```xml
 {"result":true,"message":"路由id = 342e1f2b-d876-4d00-a167-61a2e70cc352 ，删除成功"}
+```
+
+************
+## 7.规格
+
+### 规格新增
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://127.0.0.1:18082/api/v1/flavor<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    post<br/>
+三，参数<br/>
+
+```xml   
+{
+    "disk":1,
+    "name":"1123211122ww",
+    "ram":100,
+    "vcpus":2,
+    "region":"RegionOne"
+}
+```
+<br>
+四，验证结果
+
+```xml		
+{
+    "data":[
+        {
+            "id":"ac486937-7509-4a70-86b3-48ba1e445180"
+        }
+    ],
+    "result":true,
+    "message":"规格添加成功"
+}
+```
+
+
+### 根据id删除规格
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://127.0.0.1:18082/api/v1/flavor/ac486937-7509-4a70-86b3-48ba1e445180?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    delete<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "result":true,
+    "message":"规格id = ac486937-7509-4a70-86b3-48ba1e445180 ，删除成功"
+}
 ```
