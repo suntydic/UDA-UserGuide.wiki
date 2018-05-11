@@ -4498,3 +4498,137 @@ gateway:""自动制定网关 gateway:"none"禁用网关
 # 24.操作日志 增删改查
 
 ************
+## 25.图表新需求／控制台／控制台日志
+
+************
+### 按照虚拟机状态查询虚拟机数量
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+   http://127.0.0.1:18082/api/v1/instance/vrmCountByStatus?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "active":3
+        }
+    ],
+    "total":3,
+    "result":true,
+    "message":""
+}
+```
+### 获取指定虚拟机的控制台
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/instance/console/3887e417-0af0-46e9-a2f7-d116eec834cc?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	serverid ：3887e417-0af0-46e9-a2f7-d116eec834cc
+<br>
+四，验证结果
+
+```xml
+{
+    "URL":"http://172.168.1.99:6080/vnc_auto.html?token=349f344b-e3af-4766-b019-dd1b926c5ec9",
+    "type":"NOVNC",
+    "result":true,
+    "message":""
+}
+```
+### 获取指定虚拟机的控制台日志
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/instance/logout/3887e417-0af0-46e9-a2f7-d116eec834cc?region=RegionOne&lineNum=20<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	serverid ：3887e417-0af0-46e9-a2f7-d116eec834cc<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	lineNum ：20
+<br>
+四，验证结果
+
+```xml
+{
+    "data":" sunfangfang login: [ 331.538977] cloud-init[1022]: Cloud-init v. 0.7.9 running 'modules:config' at Fri, 11 May 2018 03:00:56 +0000. Up 322.70 seconds. [ 368.320012] cloud-init[1536]: Cloud-init v. 0.7.9 running 'modules:final' at Fri, 11 May 2018 03:01:35 +0000. Up 361.57 seconds. ci-info: no authorized ssh keys fingerprints found for user centos. [ 369.914008] cloud-init[1536]: ci-info: no authorized ssh keys fingerprints found for user centos. ec2:  ec2: ############################################################# ec2: -----BEGIN SSH HOST KEY FINGERPRINTS----- ec2: 256 67:fa:8b:9f:0b:d9:7a:25:de:8e:10:8b:a0:6d:ae:d0 (ECDSA) ec2: 256 45:94:f2:39:65:77:0c:31:52:4d:d4:26:e5:35:80:89 (ED25519) ec2: 2048 de:7d:0b:bd:ec:f5:52:05:37:e8:0d:6c:a4:31:be:a6 (RSA) ec2: -----END SSH HOST KEY FINGERPRINTS----- ec2: ############################################################# -----BEGIN SSH HOST KEY KEYS----- ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBCcpgKhZHrUQeLReMwHMWg2kQGUGgaJVvt2gdMRednV1UyBADcQt+KSB608K5YaSBGcx/XnA2CyypN86OTHmKpU=  ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDctoixqvxob7FSzoloxOqwjUVRKQ1pQ7mvt/kRBbHD5  ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDIaS5VRYoMwFgSb8EpEg6AmDap9BMNk2rONCungvAWecgIeQZNsOUHgW59yHHieeibBKoS4k/JF/ZAX2c+NIgtn1QWHk1t9qTg/zV7HgG0Z7Boan0uaFPzVNk4c7j7RE6SfYnIDfi2leyOEKduMlUK+4OFk4BjLFzYNw0JraQDbfBjD4xFbEMjz53Be9B8YEW70B0NltqTWz22cSHYSc9I/Z92Ao8f04CCY0OFAoNd1J7Lq8a46e6d/F5bF0ekwMzOmSKovdDavFkfzbgD9i/ikxMKS3BoSHZv7OuiyOgiitMR6hQXTRmF4+R/1/sGjRniNbmK/qKHHR6IkCi0eVnd  -----END SSH HOST KEY KEYS----- [ 373.059264] cloud-init[1536]: Cloud-init v. 0.7.9 finished at Fri, 11 May 2018 03:01:45 +0000. Datasource DataSourceOpenStack [net,ver=2]. Up 372.49 seconds ",
+    "result":true,
+    "message":""
+}
+```
+
+### 获取节点信息
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/host/hostInfo?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "DOWN":0,
+            "UP":5,
+            "UNRECOGNIZED":0
+        }
+    ],
+    "total":5,
+    "result":true,
+    "message":""
+}
+```
+### 获取物理机资源信息
+一，输入验证地址 <br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  http://127.0.0.1:18082/api/v1/host/statistics?region=RegionOne<br />
+二，选择请求方式<br/>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    get<br/>
+三，参数<br/>
+	&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	无
+<br>
+四，验证结果
+
+```xml
+{
+    "data":[
+        {
+            "count":2,
+            "currentWorkload":0,
+            "freeDisk":106,
+            "freeRam":9214,
+            "leastAvailableDisk":91,
+            "local":118,
+            "localUsed":12,
+            "memory":11262,
+            "memoryUsed":2048,
+            "runningVM":4,
+            "virtualCPU":12,
+            "virtualUsedCPU":4
+        }
+    ],
+    "result":true,
+    "message":""
+}
+```
